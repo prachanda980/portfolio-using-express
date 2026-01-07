@@ -20,18 +20,6 @@ A high-performance, cinematic Personal Portfolio and CV website built with **Nod
 *   **Styling**: Tailwind CSS (CDN)
 *   **Deployment**: Vercel
 
-## 📂 Project Structure
-
-```bash
-├── src
-│   ├── algorithms  # (Optional Algorithm logic)
-│   ├── data        # JSON Content (Profile, Projects, Blog)
-│   ├── public      # Static Assets (CSS, JS, Images)
-│   ├── views       # EJS Templates
-│   └── server.js   # Main Application Entry
-├── vercel.json     # Vercel Configuration
-└── package.json
-```
 
 ## ⚡ Getting Started
 
