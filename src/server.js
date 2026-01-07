@@ -1,0 +1,12 @@
+const app = require('./app');
+const PORT = process.env.PORT || 3000;
+
+// Only listen if not running in a serverless environment (e.g. Vercel)
+if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+}
+
+// Export for Vercel
+module.exports = app;

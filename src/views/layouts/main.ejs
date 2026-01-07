@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= profile.name %> - Portfolio
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Tailwind Custom Config if needed */
+        .text-slate-950 {
+            color: #020617;
+        }
+
+        .bg-slate-950 {
+            background-color: #020617;
+        }
+    </style>
+</head>
+
+<body class="text-slate-300 antialiased relative bg-slate-950">
+    <canvas id="canvas-bg"></canvas>
+
+    <%- include('../partials/navbar') %>
+
+        <div class="container mx-auto px-4 md:px-0 max-w-5xl relative z-10 pt-20">
+            <%- body %>
+        </div>
+
+        <%- include('../partials/footer') %>
+
+            <script src="/js/main.js"></script>
+</body>
+
+</html>

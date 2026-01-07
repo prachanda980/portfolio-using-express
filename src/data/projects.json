@@ -1,0 +1,75 @@
+[
+    {
+        "id": "ecommerce-platform",
+        "title": "High-Performance E-Commerce Platform",
+        "type": "Personal Project",
+        "description": "Engineered a scalable sales system handling concurrent users, ensuring zero overselling via atomic transactions and row-level locking.",
+        "highlights": [
+            "Implemented real-time inventory updates using WebSockets (Django Channels), instantly disabling buy buttons when stock depletes.",
+            "Developed a content-based recommendation engine using TF-IDF and Cosine Similarity to personalize product suggestions.",
+            "Optimized background processing with Celery and Redis for async order confirmations, reducing UI latency."
+        ],
+        "techStack": [
+            "Django",
+            "Django Channels",
+            "Redis",
+            "Celery",
+            "PostgreSQL"
+        ],
+        "github": "https://github.com/prachandaoli",
+        "live": null
+    },
+    {
+        "id": "imdb-clone-api",
+        "title": "IMDb Clone API - Scalable Backend",
+        "type": "Personal Project",
+        "description": "Architected a RESTful API with JWT authentication and complex database relationships (Movies, Crew, Actors).",
+        "highlights": [
+            "Achieved sub-millisecond read times by implementing Redis caching and optimized ORM queries using prefetch_related.",
+            "Integrated Celery with Redis Broker to handle asynchronous background tasks like welcome emails.",
+            "Deployed using Docker containers ensuring environment consistency across development and production."
+        ],
+        "techStack": [
+            "Django",
+            "Redis",
+            "Celery",
+            "Docker",
+            "JWT"
+        ],
+        "github": "https://github.com/prachandaoli",
+        "live": null
+    },
+    {
+        "id": "real-time-messenger",
+        "title": "Real-Time Messenger App",
+        "type": "Personal Project",
+        "description": "Developed a full-duplex chat application supporting instant messaging and persistent chat history for users.",
+        "highlights": [
+            "Implemented real-time features including user presence (Online/Offline) and typing indicators using WebSockets.",
+            "Designed a secure friend request system with real-time notifications using an event-driven architecture."
+        ],
+        "techStack": [
+            "Django Channels",
+            "WebSockets",
+            "Redis"
+        ],
+        "github": "https://github.com/prachandaoli",
+        "live": null
+    },
+    {
+        "id": "npl-2024-analysis",
+        "title": "NPL 2024 Data Analysis",
+        "type": "Data Analysis Project",
+        "description": "Analyzed league financial data to visualize team spending efficiency, player salary distribution, and role-based contribution.",
+        "highlights": [
+            "Processed complex datasets to identify 'Moneyball' style insights, highlighting high-value players."
+        ],
+        "techStack": [
+            "Python",
+            "Pandas",
+            "Matplotlib"
+        ],
+        "github": "https://github.com/prachandaoli",
+        "live": null
+    }
+]

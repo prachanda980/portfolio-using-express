@@ -1,0 +1,84 @@
+{
+    "name": "Prachanda Oli",
+    "role": "Backend Software Developer",
+    "location": "Kathmandu, Nepal",
+    "tagline": "Backend-focused Software Developer with expertise in building high-performance scalable systems.",
+    "summary": "Backend-focused Software Developer with expertise in building high-performance scalable systems. Proficient in Python (Django, FastAPI) and .NET Core, with advanced skills in Redis caching, Celery, and SQL optimization. Proven track record of improving query performance and leading agile teams. Passionate about Algorithms, System Design, and Data Structures.",
+    "contact": {
+        "phone": "+977 9848739827",
+        "email": "woliprachanda980@gmail.com"
+    },
+    "social": {
+        "linkedin": "https://www.linkedin.com/in/prachanda-oli-dev",
+        "github": "https://github.com/prachanda980",
+        "twitter": "https://twitter.com/yourhandle"
+    },
+    "experience": [
+        {
+            "company": "Bajra Technologies",
+            "location": "Kathmandu, Nepal",
+            "role": "Backend Developer Trainee (Team Lead)",
+            "period": "Mar 2025 – Jun 2025",
+            "highlights": [
+                "Led a 12-member agile team to deliver the BTP Game project two weeks ahead of schedule, managing sprint planning and code reviews.",
+                "Reduced PostgreSQL query execution time by 20–30% through advanced indexing strategies, query refactoring, and ORM optimization.",
+                "Engineered 12 custom Odoo modules using Python to extend ERP functionality for specific business requirements.",
+                "Developed 8 production-grade REST APIs to ensure seamless integration between Odoo and external third-party systems."
+            ]
+        },
+        {
+            "company": "AMNIL Technologies Pvt. Ltd.",
+            "location": "Lalitpur, Nepal",
+            "role": ".NET Developer",
+            "period": "Mar 2024 – May 2024",
+            "highlights": [
+                "Built 3 robust desktop applications utilizing C#, WinForms, and MVC architecture for enterprise data management.",
+                "Optimized SQL Server queries, achieving a 10% improvement in application response times and data retrieval efficiency.",
+                "Implemented complex business logic for 15+ features using Entity Framework (EF Core) and ADO.NET."
+            ]
+        }
+    ],
+    "education": [
+        {
+            "degree": "B.Sc. in Information Technology (BSc-CSIT)",
+            "institution": "Academia International College",
+            "location": "Lalitpur, Nepal",
+            "period": "Jan 2019 – Aug 2024"
+        }
+    ],
+    "skills": {
+        "Programming Languages": [
+            "Python (3.10+)",
+            "C#",
+            "JavaScript",
+            "SQL",
+            "HTML/CSS"
+        ],
+        "Frameworks & Tools": [
+            "Django",
+            "FastAPI",
+            ".NET Core",
+            "Odoo ERP",
+            "Django Channels",
+            "Entity Framework",
+            "Celery",
+            "Postman"
+        ],
+        "Databases & Infrastructure": [
+            "PostgreSQL",
+            "SQL Server",
+            "Redis",
+            "SQLite",
+            "Docker",
+            "Git",
+            "GitHub Actions"
+        ]
+    },
+    "certifications": [
+        "Foundational C# with Microsoft"
+    ],
+    "languages": [
+        "English (Intermediate)",
+        "Hindi (Intermediate)"
+    ]
+}

@@ -1,0 +1,25 @@
+```javascript
+const express = require('express');
+const path = require('path');
+const publicRoutes = require('./routes/public.routes');
+
+const app = express();
+
+// View Engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Static Files
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Routes
+app.use('/', publicRoutes);
+
+// 404 Handler
+app.use((req, res) => {
+    // Basic 404 for now
+    res.status(404).send('404 Not Found');
+});
+
+module.exports = app;
+```

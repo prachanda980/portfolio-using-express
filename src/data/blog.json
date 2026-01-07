@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "slug": "understanding-django-channels",
+        "title": "Understanding Django Channels",
+        "date": "2023-10-01",
+        "excerpt": "A deep dive into WebSockets with Django.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 2,
+        "slug": "optimizing-redis",
+        "title": "Optimizing Redis for Caching",
+        "date": "2023-10-15",
+        "excerpt": "Best practices for using Redis in production.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 3,
+        "slug": "dockerizing-dotnet",
+        "title": "Dockerizing a .NET Application",
+        "date": "2023-11-05",
+        "excerpt": "Step-by-step guide to containerizing .NET apps.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 4,
+        "slug": "pagination-express",
+        "title": "Pagination in Express",
+        "date": "2023-11-20",
+        "excerpt": "How to implement server-side pagination efficiently.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 5,
+        "slug": "fastapi-speed",
+        "title": "Why FastAPI is fast",
+        "date": "2023-12-01",
+        "excerpt": "Exploring the asynchronous capabilities of FastAPI.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 6,
+        "slug": "postgres-vs-mongodb",
+        "title": "Postgres vs MongoDB",
+        "date": "2023-12-10",
+        "excerpt": "Choosing the right database for your project.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 7,
+        "slug": "celery-tasks",
+        "title": "Managing Tasks with Celery",
+        "date": "2024-01-05",
+        "excerpt": "Handling background tasks in Python applications.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 8,
+        "slug": "intro-data-analysis",
+        "title": "Intro to Data Analysis",
+        "date": "2024-01-15",
+        "excerpt": "Getting started with data analysis tools and libraries.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 9,
+        "slug": "scalable-apis",
+        "title": "Building Scalable APIs",
+        "date": "2024-01-25",
+        "excerpt": "Design patterns for robust backend systems.",
+        "content": "Full content would go here..."
+    },
+    {
+        "id": 10,
+        "slug": "future-backend",
+        "title": "The Future of Backend Dev",
+        "date": "2024-02-01",
+        "excerpt": "Trends to watch in 2024 and beyond.",
+        "content": "Full content would go here..."
+    }
+]
