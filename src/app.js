@@ -1,4 +1,3 @@
-```javascript
 const express = require('express');
 const path = require('path');
 const publicRoutes = require('./routes/public.routes');
@@ -22,4 +21,3 @@ app.use((req, res) => {
 });
 
 module.exports = app;
-```
