@@ -5,7 +5,7 @@
         "title": "Understanding Django Channels",
         "date": "2023-10-01",
         "excerpt": "A deep dive into WebSockets with Django.",
-        "content": "Full content would go here..."
+        "content": "Django Channels extends Django beyond HTTP, allowing it to handle WebSockets, chat protocols, and more. It is built on a library called ASGI, the asynchronous successor to WSGI. In this post, we explore how to set up a basic consumers.py, handle connect/disconnect events, and use channel layers to broadcast messages to multiple users in real-time. This is the backbone of any modern real-time application like chat apps or live notifications."
     },
     {
         "id": 2,
@@ -13,7 +13,7 @@
         "title": "Optimizing Redis for Caching",
         "date": "2023-10-15",
         "excerpt": "Best practices for using Redis in production.",
-        "content": "Full content would go here..."
+        "content": "Redis is more than just a key-value store; it's a powerful tool for improving application performance. To optimize Redis, you should focus on efficient data structures. For example, using Hashes instead of multiple Strings can save significant memory. Additionally, setting appropriate TTLs (Time To Live) ensures your cache doesn't grow indefinitely. We also discuss the 'Cache Aside' pattern and how to handle cache stampedes in high-traffic environments."
     },
     {
         "id": 3,
@@ -21,7 +21,7 @@
         "title": "Dockerizing a .NET Application",
         "date": "2023-11-05",
         "excerpt": "Step-by-step guide to containerizing .NET apps.",
-        "content": "Full content would go here..."
+        "content": "Dockerizing .NET applications allows for consistent environments from dev to prod. A good Dockerfile for .NET uses multi-stage builds to keep images small. First, use the SDK image to build the app, then copy only the compiled binaries to a lightweight runtime image. This reduces the attack surface and deployment time. In this guide, we walk through a sample Dockerfile for a .NET 8 Web API, including how to handle environment variables and database connections."
     },
     {
         "id": 4,
@@ -29,7 +29,7 @@
         "title": "Pagination in Express",
         "date": "2023-11-20",
         "excerpt": "How to implement server-side pagination efficiently.",
-        "content": "Full content would go here..."
+        "content": "When dealing with large datasets, fetching thousands of records at once can crash your app. Server-side pagination is the solution. In Express, you typically use 'limit' and 'offset' query parameters. However, for even better performance on very large tables, 'cursor-based' pagination is often preferred over 'offset-based' to avoid performance degradation. We'll look at how to implement both using PostgreSQL and Express middleware."
     },
     {
         "id": 5,
@@ -37,7 +37,7 @@
         "title": "Why FastAPI is fast",
         "date": "2023-12-01",
         "excerpt": "Exploring the asynchronous capabilities of FastAPI.",
-        "content": "Full content would go here..."
+        "content": "FastAPI is often cited as one of the fastest Python frameworks. This speed comes from its usage of Starlette and Pydantic. By using Python's 'async' and 'await' keywords, FastAPI can handle multiple requests concurrently without blocking. It also uses Pydantic for lightning-fast data validation and serialization. If you're building a modern API and need high throughput, FastAPI is a top-tier choice."
     },
     {
         "id": 6,
@@ -45,7 +45,7 @@
         "title": "Postgres vs MongoDB",
         "date": "2023-12-10",
         "excerpt": "Choosing the right database for your project.",
-        "content": "Full content would go here..."
+        "content": "The choice between SQL (Postgres) and NoSQL (MongoDB) depends on your data structure. Postgres is excellent for structured data with complex relationships, thanks to its strict schema and powerful JOIN capabilities. MongoDB, on the other hand, excels in flexibility and scaling with unstructured document data. We'll compare them across consistency, scalability, and ease of use to help you decide for your next project."
     },
     {
         "id": 7,
@@ -53,7 +53,7 @@
         "title": "Managing Tasks with Celery",
         "date": "2024-01-05",
         "excerpt": "Handling background tasks in Python applications.",
-        "content": "Full content would go here..."
+        "content": "Celery is the go-to task queue for Python developers. It allows you to offload time-consuming tasks like sending emails or processing images to background workers. Using Redis or RabbitMQ as a message broker, Celery ensures tasks are executed even if the web server is busy. We'll cover how to set up periodic tasks (cron jobs) using Celery Beat and how to monitor task status with Flower."
     },
     {
         "id": 8,
@@ -61,7 +61,7 @@
         "title": "Intro to Data Analysis",
         "date": "2024-01-15",
         "excerpt": "Getting started with data analysis tools and libraries.",
-        "content": "Full content would go here..."
+        "content": "Data analysis starts with asking the right questions. Python's ecosystem, particularly Pandas and NumPy, provides the tools to clean, transform, and analyze data efficiently. In this intro, we look at how to load a CSV, perform basic groupby operations, and visualize trends using Matplotlib. Whether you're analyzing sales or sports stats, these fundamentals are essential for any aspiring data scientist."
     },
     {
         "id": 9,
@@ -69,7 +69,7 @@
         "title": "Building Scalable APIs",
         "date": "2024-01-25",
         "excerpt": "Design patterns for robust backend systems.",
-        "content": "Full content would go here..."
+        "content": "Scalability is about handling growth smoothly. For APIs, this means using load balancers, implementing rate limiting to prevent abuse, and using microservices where appropriate. It also involves optimizing database queries and using distributed caching. We'll explore architectural patterns like CQRS and Event Sourcing that can help take your backend from a monolith to a truly scalable system."
     },
     {
         "id": 10,
@@ -77,6 +77,6 @@
         "title": "The Future of Backend Dev",
         "date": "2024-02-01",
         "excerpt": "Trends to watch in 2024 and beyond.",
-        "content": "Full content would go here..."
+        "content": "The landscape of backend development is shifting towards serverless, edge computing, and AI integration. Tools like Vercel and AWS Lambda are making deployment easier, while AI-powered assistants are speeding up coding. However, the core principles of security, performance, and maintainability remain the same. We'll discuss why learning 'system design' is now more important than ever for backend engineers."
     }
 ]

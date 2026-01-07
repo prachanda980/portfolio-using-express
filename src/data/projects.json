@@ -16,7 +16,7 @@
             "Celery",
             "PostgreSQL"
         ],
-        "github": "https://github.com/prachandaoli",
+        "github": "https://github.com/prachanda980/django-ecommerce",
         "live": null
     },
     {
@@ -36,7 +36,7 @@
             "Docker",
             "JWT"
         ],
-        "github": "https://github.com/prachandaoli",
+        "github": "https://github.com/prachanda980/imdb-clone",
         "live": null
     },
     {
@@ -53,7 +53,7 @@
             "WebSockets",
             "Redis"
         ],
-        "github": "https://github.com/prachandaoli",
+        "github": "https://github.com/prachanda980/chat-app",
         "live": null
     },
     {
@@ -69,7 +69,7 @@
             "Pandas",
             "Matplotlib"
         ],
-        "github": "https://github.com/prachandaoli",
+        "github": "https://github.com/prachanda980",
         "live": null
     }
 ]
