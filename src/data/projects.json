@@ -1,5 +1,25 @@
 [
     {
+        "id": "public-library-odoo",
+        "title": "Public Library Resource Management System",
+        "type": "Odoo Project",
+        "description": "A user-friendly, scalable system built with Odoo 13 to efficiently manage books, users, and reservations for public libraries.",
+        "highlights": [
+            "Implemented multi-company architecture to ensure each library operates independently while being centrally manageable.",
+            "Developed role-based access for Normal, Library, and Admin users with real-time borrowing and reservation tracking.",
+            "Integrated barcode scanning and auto-conflict checks for study room reservations."
+        ],
+        "techStack": [
+            "Odoo 13",
+            "Python",
+            "PostgreSQL",
+            "XML",
+            "JavaScript"
+        ],
+        "github": "https://github.com/prachanda980/public-library-resource-management",
+        "live": null
+    },
+    {
         "id": "imdb-clone-api",
         "title": "IMDb Clone API - Scalable Backend",
         "type": "Personal Project",
