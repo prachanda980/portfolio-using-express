@@ -32,7 +32,7 @@
             "period": "March 2024 – May 2024",
             "highlights": [
                 "Built robust desktop applications utilizing C#, WinForms, and MVC architecture for enterprise data management.",
-                "Optimized SQL Server queries, achieving a 10% improvement in application response times and data retrieval efficiency.",
+                "Optimized SQL Server queries, enhancing application response times and data retrieval efficiency.",
                 "Implemented complex business logic using Entity Framework (EF Core) and ADO.NET."
             ]
         }
