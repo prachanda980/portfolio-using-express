@@ -18,23 +18,22 @@
             "company": "Bajra Technologies",
             "location": "Kathmandu, Nepal",
             "role": "Backend Developer Trainee (Team Lead)",
-            "period": "Mar 2025 – Jun 2025",
+            "period": "March 2025 – June 2025",
             "highlights": [
                 "Led a 12-member agile team to deliver the BTP Game project two weeks ahead of schedule, managing sprint planning and code reviews.",
                 "Reduced PostgreSQL query execution time by 20–30% through advanced indexing strategies, query refactoring, and ORM optimization.",
-                "Engineered 12 custom Odoo modules using Python to extend ERP functionality for specific business requirements.",
-                "Developed 8 production-grade REST APIs to ensure seamless integration between Odoo and external third-party systems."
+                "Engineered 12 custom Odoo modules using Python to extend ERP functionality for specific business requirements."
             ]
         },
         {
             "company": "AMNIL Technologies Pvt. Ltd.",
             "location": "Lalitpur, Nepal",
             "role": ".NET Developer",
-            "period": "Mar 2024 – May 2024",
+            "period": "March 2024 – May 2024",
             "highlights": [
-                "Built 3 robust desktop applications utilizing C#, WinForms, and MVC architecture for enterprise data management.",
+                "Built robust desktop applications utilizing C#, WinForms, and MVC architecture for enterprise data management.",
                 "Optimized SQL Server queries, achieving a 10% improvement in application response times and data retrieval efficiency.",
-                "Implemented complex business logic for 15+ features using Entity Framework (EF Core) and ADO.NET."
+                "Implemented complex business logic using Entity Framework (EF Core) and ADO.NET."
             ]
         }
     ],
