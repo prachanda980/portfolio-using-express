@@ -1,25 +1,5 @@
 [
     {
-        "id": "ecommerce-platform",
-        "title": "High-Performance E-Commerce Platform",
-        "type": "Personal Project",
-        "description": "Engineered a scalable sales system handling concurrent users, ensuring zero overselling via atomic transactions and row-level locking.",
-        "highlights": [
-            "Implemented real-time inventory updates using WebSockets (Django Channels), instantly disabling buy buttons when stock depletes.",
-            "Developed a content-based recommendation engine using TF-IDF and Cosine Similarity to personalize product suggestions.",
-            "Optimized background processing with Celery and Redis for async order confirmations, reducing UI latency."
-        ],
-        "techStack": [
-            "Django",
-            "Django Channels",
-            "Redis",
-            "Celery",
-            "PostgreSQL"
-        ],
-        "github": "https://github.com/prachanda980/django-ecommerce",
-        "live": null
-    },
-    {
         "id": "imdb-clone-api",
         "title": "IMDb Clone API - Scalable Backend",
         "type": "Personal Project",
