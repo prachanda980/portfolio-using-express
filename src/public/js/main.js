@@ -32,6 +32,17 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileBtn.addEventListener('click', toggleMenu);
     }
 
+    // Close mobile menu when any link inside it is clicked
+    const mobileLinks = document.querySelectorAll('#mobile-menu a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const isClosed = mobileMenu.classList.contains('max-h-0');
+            if (!isClosed) {
+                toggleMenu();
+            }
+        });
+    });
+
     // Smooth Scrolling for Anchors & Close Menu on Click
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -126,4 +137,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (modalClose) modalClose.addEventListener('click', closeModal);
     if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+    // Scroll Reveal Animation using IntersectionObserver
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('reveal-hidden');
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => {
+        el.classList.add('reveal-hidden');
+        observer.observe(el);
+    });
 });
