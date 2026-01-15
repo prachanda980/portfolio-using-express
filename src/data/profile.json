@@ -21,7 +21,7 @@
             "period": "March 2025 – June 2025",
             "highlights": [
                 "Led a 12-member agile team to deliver the BTP Game project two weeks ahead of schedule, managing sprint planning and code reviews.",
-                "Reduced PostgreSQL query execution time by 20–30% through advanced indexing strategies, query refactoring, and ORM optimization.",
+                "Enhanced performance by optimizing PostgreSQL query execution through advanced indexing strategies, query refactoring, and ORM optimization.",
                 "Built a Public Library Resource Management System using Odoo 13 to streamline operations for community and city libraries."
             ]
         },
