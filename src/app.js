@@ -17,7 +17,11 @@ app.use('/', publicRoutes);
 // 404 Handler
 app.use((req, res) => {
     // Basic 404 for now
-    res.status(404).send('404 Not Found');
+    res.status(404).render('404', {
+        profile: require('../data.json').profile, // Basic fallback data or load properly
+        pageTitle: 'Page Not Found',
+        metaDescription: 'Page Not Found'
+    });
 });
 
 module.exports = app;

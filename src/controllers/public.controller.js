@@ -39,3 +39,24 @@ exports.getAbout = (req, res) => {
     const data = getCombinedData();
     res.render('about', data);
 };
+
+exports.getBlogPost = (req, res) => {
+    const data = getCombinedData();
+    const slug = req.params.slug;
+    const blog = data.blogs.find(b => b.slug === slug);
+
+    if (!blog) {
+        return res.status(404).render('404', {
+            ...data,
+            pageTitle: 'Page Not Found',
+            metaDescription: 'The page you are looking for does not exist.'
+        }); // Assuming a 404 view exists or we could redirect
+    }
+
+    res.render('blog-post', {
+        ...data,
+        blog: blog,
+        pageTitle: `${blog.title} | ${data.profile.name}`,
+        metaDescription: blog.excerpt
+    });
+};

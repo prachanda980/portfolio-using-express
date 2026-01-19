@@ -5,31 +5,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        <%= profile.name %>
+        <%= locals.pageTitle ? locals.pageTitle : profile.name %>
     </title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="/css/style.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'cinema-black': '#050505',
-                        'cinema-blue': '#1e40af',
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 1s ease-out forwards',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
+    <% if (locals.metaDescription) { %>
+        <meta name="description" content="<%= metaDescription %>">
+        <% } %>
+            <script src="https://cdn.tailwindcss.com"></script>
+            <link rel="stylesheet" href="/css/style.css">
+            <script>
+                tailwind.config = {
+                    theme: {
+                        extend: {
+                            colors: {
+                                'cinema-black': '#050505',
+                                'cinema-blue': '#1e40af',
+                            },
+                            animation: {
+                                'fade-in': 'fadeIn 1s ease-out forwards',
+                            },
+                            keyframes: {
+                                fadeIn: {
+                                    '0%': { opacity: '0' },
+                                    '100%': { opacity: '1' },
+                                }
+                            }
                         }
                     }
                 }
-            }
-        }
-    </script>
+            </script>
 </head>
 
 <body class="antialiased relative selection:bg-blue-600 selection:text-white">
