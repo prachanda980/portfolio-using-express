@@ -226,7 +226,8 @@
                                 <button
                                     class="read-more-btn text-blue-500 text-sm border-b border-transparent group-hover:border-blue-500 transition pb-1"
                                     data-title="<%= blog.title %>" data-date="<%= blog.date %>"
-                                    data-content="<%= blog.excerpt %>">
+                                    data-content="<%= blog.content %>"
+                                    data-code-examples='<%= JSON.stringify(blog.codeExamples || []) %>'>
                                     Read Article
                                 </button>
                             </div>
