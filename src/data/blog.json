@@ -1,10 +1,19 @@
 [
     {
+        "id": 100,
+        "slug": "best-pubg-mobile-sensitivity-iphone-12-pro-max-gyroscope",
+        "title": "Best PUBG Mobile Sensitivity for iPhone 12 Pro Max (Gyroscope)",
+        "date": "2024-03-01",
+        "excerpt": "My personal sensitivity settings for zero recoil sprays. Perfect for iPhone 12 Pro Max users.",
+        "content": "Finding the perfect sensitivity is key to mastering PUBG Mobile. As a developer, I approach this like debugging code—tweaking values until the output is perfect. Here are my exact Gyroscope and ADS sensitivity settings for the iPhone 12 Pro Max that helped me reach Conqueror.",
+        "codeExamples": []
+    },
+    {
         "id": 1,
         "slug": "select-related-vs-prefetch-related",
-        "title": "Mastering Django Relationships: select_related vs prefetch_related",
+        "title": "Solving the N+1 Problem in Django: A Guide by Prachanda Oli",
         "date": "2024-02-10",
-        "excerpt": "Eliminate the N+1 query problem by choosing the right join strategy.",
+        "excerpt": "Eliminate the N+1 query problem by choosing the right join strategy. A Guide by Prachanda Oli.",
         "content": "The N+1 query problem is the silent killer of Django performance. It happens when you access related objects in a loop, causing a separate database query for every iteration. To fix this, we use `select_related()` for single-valued relationships (ForeignKey, OneToOne), which performs a SQL JOIN in the initial query. For multi-valued relationships (ManyToMany, Reverse ForeignKey), we use `prefetch_related()`, which runs a separate lookup and efficiently stitches the data together in Python.",
         "codeExamples": [
             {
