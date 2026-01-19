@@ -1,82 +1,190 @@
 [
     {
         "id": 1,
-        "slug": "understanding-django-channels",
-        "title": "Understanding Django Channels",
-        "date": "2023-10-01",
-        "excerpt": "A deep dive into WebSockets with Django.",
-        "content": "Django Channels extends Django beyond HTTP, allowing it to handle WebSockets, chat protocols, and more. It is built on a library called ASGI, the asynchronous successor to WSGI. In this post, we explore how to set up a basic consumers.py, handle connect/disconnect events, and use channel layers to broadcast messages to multiple users in real-time. This is the backbone of any modern real-time application like chat apps or live notifications."
+        "slug": "select-related-vs-prefetch-related",
+        "title": "Mastering Django Relationships: select_related vs prefetch_related",
+        "date": "2024-02-10",
+        "excerpt": "Eliminate the N+1 query problem by choosing the right join strategy.",
+        "content": "The N+1 query problem is the silent killer of Django performance. It happens when you access related objects in a loop, causing a separate database query for every iteration. To fix this, we use `select_related()` for single-valued relationships (ForeignKey, OneToOne), which performs a SQL JOIN in the initial query. For multi-valued relationships (ManyToMany, Reverse ForeignKey), we use `prefetch_related()`, which runs a separate lookup and efficiently stitches the data together in Python.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Forward ForeignKey (select_related)",
+                "description": "Use this when the model has the ForeignKey definition. It does a SQL JOIN.",
+                "code": "# Bad: Fires 1 query for books + N queries for authors\nfor book in Book.objects.all():\n    print(book.author.name)\n\n# Good: Fires exactly 1 query with a JOIN\nbooks = Book.objects.select_related('author').all()\nfor book in books:\n    print(book.author.name)",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Many-to-Many or Reverse FK (prefetch_related)",
+                "description": "Use this for accessing lists of related items (e.g., a Book has many Tags).",
+                "code": "# Good: Fires 2 queries total (1 for Books, 1 for Tags)\n# Django merges them in Python memory.\nbooks = Book.objects.prefetch_related('tags').all()\n\nfor book in books:\n    # No DB hit here\n    print([tag.name for tag in book.tags.all()])",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 3: Custom Prefetch with Filtering",
+                "description": "Prefetch only specific related objects (e.g., only 'active' comments).",
+                "code": "from django.db.models import Prefetch\n\n# Only prefetch comments that are approved\nactive_comments = Comment.objects.filter(is_approved=True)\n\nposts = Post.objects.prefetch_related(\n    Prefetch('comments', queryset=active_comments, to_attr='approved_comments')\n)\n\nfor post in posts:\n    print(post.approved_comments) # Uses the filtered list",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 2,
-        "slug": "optimizing-redis",
-        "title": "Optimizing Redis for Caching",
-        "date": "2023-10-15",
-        "excerpt": "Best practices for using Redis in production.",
-        "content": "Redis is more than just a key-value store; it's a powerful tool for improving application performance. To optimize Redis, you should focus on efficient data structures. For example, using Hashes instead of multiple Strings can save significant memory. Additionally, setting appropriate TTLs (Time To Live) ensures your cache doesn't grow indefinitely. We also discuss the 'Cache Aside' pattern and how to handle cache stampedes in high-traffic environments."
+        "slug": "optimizing-fields-defer-only",
+        "title": "Lightweight Queries: Using defer() and only()",
+        "date": "2024-02-12",
+        "excerpt": "How to control exactly which fields Django loads from the database.",
+        "content": "By default, Django loads every field of a model instance. This is convenient but wasteful if you only need the title of a blog post and not its 5,000-word content body. To optimize this, use `defer('field_name')` to tell Django to skip loading specific heavy fields until they are explicitly accessed. Conversely, use `only('field_name')` when you want to load *only* a specific subset of fields.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Using defer() for large text fields",
+                "description": "Best for list views where you don't need the heavy content body.",
+                "code": "# Loads all fields EXCEPT 'content' and 'meta_data'\n# Useful for listing 50 blog posts quickly\nposts = BlogPost.objects.defer('content', 'meta_data').all()",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Using only() for dropdowns",
+                "description": "Load ONLY the ID and Name. Warning: Accessing other fields triggers new queries.",
+                "code": "# Loads ONLY 'id' and 'name'\n# Perfect for populating a <select> dropdown\nusers = User.objects.only('id', 'name').all()",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 3,
-        "slug": "dockerizing-dotnet",
-        "title": "Dockerizing a .NET Application",
-        "date": "2023-11-05",
-        "excerpt": "Step-by-step guide to containerizing .NET apps.",
-        "content": "Dockerizing .NET applications allows for consistent environments from dev to prod. A good Dockerfile for .NET uses multi-stage builds to keep images small. First, use the SDK image to build the app, then copy only the compiled binaries to a lightweight runtime image. This reduces the attack surface and deployment time. In this guide, we walk through a sample Dockerfile for a .NET 8 Web API, including how to handle environment variables and database connections."
+        "slug": "advanced-filtering-q-objects",
+        "title": "Complex Lookups with Q Objects",
+        "date": "2024-02-15",
+        "excerpt": "Writing OR, AND, and NOT logic in your Django filters.",
+        "content": "Standard Django filter arguments are always 'ANDed' together. But what if you need to find users who are either 'Editors' OR 'Admins'? Enter `Q` objects. They allow you to encapsulate conditions and combine them using bitwise operators: `|` (OR), `&` (AND), and `~` (NOT).",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Basic OR Logic",
+                "description": "Find records that match one condition OR another.",
+                "code": "from django.db.models import Q\n\n# Find products that are Red OR Blue\nproducts = Product.objects.filter(Q(color='Red') | Q(color='Blue'))",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: NOT Logic (~)",
+                "description": "Find records that do NOT match a condition.",
+                "code": "# Find users who are NOT active\ninactive_users = User.objects.filter(~Q(is_active=True))",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 3: Complex Nested Logic",
+                "description": "Combining AND, OR, and NOT.",
+                "code": "# Find (Red OR Blue) items that are ALSO (Cheap AND In Stock)\nitems = Product.objects.filter(\n    (Q(color='Red') | Q(color='Blue')) & \n    (Q(price__lt=50) & Q(stock__gt=0))\n)",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 4,
-        "slug": "pagination-express",
-        "title": "Pagination in Express",
-        "date": "2023-11-20",
-        "excerpt": "How to implement server-side pagination efficiently.",
-        "content": "When dealing with large datasets, fetching thousands of records at once can crash your app. Server-side pagination is the solution. In Express, you typically use 'limit' and 'offset' query parameters. However, for even better performance on very large tables, 'cursor-based' pagination is often preferred over 'offset-based' to avoid performance degradation. We'll look at how to implement both using PostgreSQL and Express middleware."
+        "slug": "django-aggregations",
+        "title": "Database Aggregations: Count, Sum, and Avg",
+        "date": "2024-02-18",
+        "excerpt": "Performing calculations at the database level instead of in Python.",
+        "content": "Calculating statistics in Python loops is slow and memory-intensive. Django's aggregation framework allows you to push these calculations to the database. Use `aggregate()` when you need a summary of the entire queryset, and `annotate()` when you want to add a calculated field to each object in the list.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Aggregate (Summary Stats)",
+                "description": "Returns a dictionary of values for the whole table.",
+                "code": "from django.db.models import Sum, Avg, Max\n\nstats = Order.objects.aggregate(\n    total_revenue=Sum('amount'),\n    avg_order_value=Avg('amount'),\n    highest_order=Max('amount')\n)\n# Result: {'total_revenue': 5000, 'avg_order_value': 25.5, ...}",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Annotate (Per Object Calculation)",
+                "description": "Adds a virtual field to every object in the QuerySet.",
+                "code": "from django.db.models import Count\n\n# Add 'num_books' field to every Author\nauthors = Author.objects.annotate(num_books=Count('book'))\n\nfor author in authors:\n    print(f\"{author.name} wrote {author.num_books} books\")",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 5,
-        "slug": "fastapi-speed",
-        "title": "Why FastAPI is fast",
-        "date": "2023-12-01",
-        "excerpt": "Exploring the asynchronous capabilities of FastAPI.",
-        "content": "FastAPI is often cited as one of the fastest Python frameworks. This speed comes from its usage of Starlette and Pydantic. By using Python's 'async' and 'await' keywords, FastAPI can handle multiple requests concurrently without blocking. It also uses Pydantic for lightning-fast data validation and serialization. If you're building a modern API and need high throughput, FastAPI is a top-tier choice."
+        "slug": "conditional-logic-case-when",
+        "title": "SQL If/Else Logic with Case and When",
+        "date": "2024-02-20",
+        "excerpt": "Categorize and segment data dynamically within your queries.",
+        "content": "Sometimes you need to label data based on complex conditions without looping through it in Python. The `Case` and `When` expressions allow you to implement SQL `CASE` statements directly in Django.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Labeling Data",
+                "description": "Create a 'segment' label based on spending amount.",
+                "code": "from django.db.models import Case, When, Value, CharField\n\ncustomers = Customer.objects.annotate(\n    segment=Case(\n        When(total_spent__gt=1000, then=Value('VIP')),\n        When(total_spent__gt=500, then=Value('Regular')),\n        default=Value('New'),\n        output_field=CharField(),\n    )\n)",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Custom Sorting Order",
+                "description": "Sort by status in a specific order: Pending -> Processing -> Done.",
+                "code": "from django.db.models import Case, When, Value, IntegerField\n\norders = Order.objects.annotate(\n    custom_order=Case(\n        When(status='Pending', then=Value(1)),\n        When(status='Processing', then=Value(2)),\n        When(status='Done', then=Value(3)),\n        output_field=IntegerField(),\n    )\n).order_by('custom_order')",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 6,
-        "slug": "postgres-vs-mongodb",
-        "title": "Postgres vs MongoDB",
-        "date": "2023-12-10",
-        "excerpt": "Choosing the right database for your project.",
-        "content": "The choice between SQL (Postgres) and NoSQL (MongoDB) depends on your data structure. Postgres is excellent for structured data with complex relationships, thanks to its strict schema and powerful JOIN capabilities. MongoDB, on the other hand, excels in flexibility and scaling with unstructured document data. We'll compare them across consistency, scalability, and ease of use to help you decide for your next project."
+        "slug": "avoiding-race-conditions-f-expressions",
+        "title": "Avoiding Race Conditions with F() Expressions",
+        "date": "2024-02-22",
+        "excerpt": "How to update database values safely in high-concurrency environments.",
+        "content": "A common mistake in Django is updating a value by fetching it into memory, changing it, and saving it. `F()` expressions solve this by generating a SQL query that updates the field relative to its current value in the database.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Atomic Increment",
+                "description": "Increase a counter safely without race conditions.",
+                "code": "from django.db.models import F\n\n# The DB handles the math: UPDATE table SET views = views + 1\nPost.objects.filter(id=1).update(views=F('views') + 1)",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Comparing Fields",
+                "description": "Find records where one column is greater than another column.",
+                "code": "# Find orders where shipping cost is higher than product cost\nexpensive_shipping = Order.objects.filter(shipping_cost__gt=F('product_cost'))",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 7,
-        "slug": "celery-tasks",
-        "title": "Managing Tasks with Celery",
-        "date": "2024-01-05",
-        "excerpt": "Handling background tasks in Python applications.",
-        "content": "Celery is the go-to task queue for Python developers. It allows you to offload time-consuming tasks like sending emails or processing images to background workers. Using Redis or RabbitMQ as a message broker, Celery ensures tasks are executed even if the web server is busy. We'll cover how to set up periodic tasks (cron jobs) using Celery Beat and how to monitor task status with Flower."
+        "slug": "bulk-operations",
+        "title": "Speed Up Writes with bulk_create and bulk_update",
+        "date": "2024-02-25",
+        "excerpt": "Inserting and updating thousands of records efficiently.",
+        "content": "Saving objects one by one in a loop is a performance bottleneck. Use `bulk_create()` to insert a list of objects in a single query, and `bulk_update()` to update specific fields on existing objects efficiently.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Bulk Create",
+                "description": "Insert 5,000 records in one go.",
+                "code": "entries = [Entry(headline=f\"Post {i}\") for i in range(5000)]\n# Hits the DB once\nEntry.objects.bulk_create(entries)",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Bulk Update",
+                "description": "Update specific fields for a list of objects.",
+                "code": "products_to_update = []\nfor p in Product.objects.all():\n    p.price = p.price * 1.1  # 10% increase\n    products_to_update.append(p)\n\n# Only updates the 'price' column for all items in the list\nProduct.objects.bulk_update(products_to_update, ['price'])",
+                "language": "python"
+            }
+        ]
     },
     {
         "id": 8,
-        "slug": "intro-data-analysis",
-        "title": "Intro to Data Analysis",
-        "date": "2024-01-15",
-        "excerpt": "Getting started with data analysis tools and libraries.",
-        "content": "Data analysis starts with asking the right questions. Python's ecosystem, particularly Pandas and NumPy, provides the tools to clean, transform, and analyze data efficiently. In this intro, we look at how to load a CSV, perform basic groupby operations, and visualize trends using Matplotlib. Whether you're analyzing sales or sports stats, these fundamentals are essential for any aspiring data scientist."
-    },
-    {
-        "id": 9,
-        "slug": "scalable-apis",
-        "title": "Building Scalable APIs",
-        "date": "2024-01-25",
-        "excerpt": "Design patterns for robust backend systems.",
-        "content": "Scalability is about handling growth smoothly. For APIs, this means using load balancers, implementing rate limiting to prevent abuse, and using microservices where appropriate. It also involves optimizing database queries and using distributed caching. We'll explore architectural patterns like CQRS and Event Sourcing that can help take your backend from a monolith to a truly scalable system."
-    },
-    {
-        "id": 10,
-        "slug": "future-backend",
-        "title": "The Future of Backend Dev",
-        "date": "2024-02-01",
-        "excerpt": "Trends to watch in 2024 and beyond.",
-        "content": "The landscape of backend development is shifting towards serverless, edge computing, and AI integration. Tools like Vercel and AWS Lambda are making deployment easier, while AI-powered assistants are speeding up coding. However, the core principles of security, performance, and maintainability remain the same. We'll discuss why learning 'system design' is now more important than ever for backend engineers."
+        "slug": "subqueries-and-exists",
+        "title": "Advanced Patterns: Subquery and Exists",
+        "date": "2024-02-28",
+        "excerpt": "Using nested queries for deep optimization.",
+        "content": "For complex data requirements, standard lookups aren't enough. `Subquery` allows you to embed a query within another query, while `Exists` is optimized for checking relationships efficiently.",
+        "codeExamples": [
+            {
+                "title": "Scenario 1: Subquery (Latest Related Item)",
+                "description": "Annotate the most recent comment text onto each post.",
+                "code": "from django.db.models import OuterRef, Subquery\n\nnewest = Comment.objects.filter(post=OuterRef('pk')).order_by('-created_at')\nposts = Post.objects.annotate(\n    latest_comment=Subquery(newest.values('text')[:1])\n)",
+                "language": "python"
+            },
+            {
+                "title": "Scenario 2: Exists (Boolean Check)",
+                "description": "Check if a user has any premium subscriptions efficiently.",
+                "code": "from django.db.models import Exists, OuterRef\n\nhas_premium = Subscription.objects.filter(user=OuterRef('pk'), type='Premium')\nusers = User.objects.annotate(is_premium=Exists(has_premium))",
+                "language": "python"
+            }
+        ]
     }
 ]
