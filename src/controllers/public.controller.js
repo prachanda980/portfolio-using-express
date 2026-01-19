@@ -57,6 +57,10 @@ exports.getBlogPost = (req, res) => {
         ...data,
         blog: blog,
         pageTitle: `${blog.title} | ${data.profile.name}`,
-        metaDescription: blog.excerpt
+        metaDescription: blog.excerpt,
+        ogTitle: blog.title,
+        ogDescription: blog.excerpt,
+        ogType: 'article',
+        ogUrl: `https://prachandaoli.com.np/blog/${blog.slug}`
     });
 };

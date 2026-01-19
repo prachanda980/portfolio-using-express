@@ -10,6 +10,26 @@
     <% if (locals.metaDescription) { %>
         <meta name="description" content="<%= metaDescription %>">
         <% } %>
+
+            <!-- Open Graph / Facebook -->
+            <meta property="og:type" content="<%= locals.ogType || 'website' %>">
+            <meta property="og:url" content="<%= locals.ogUrl || 'https://prachandaoli.com.np/' %>">
+            <meta property="og:title"
+                content="<%= locals.ogTitle || (locals.pageTitle ? locals.pageTitle : profile.name) %>">
+            <meta property="og:description"
+                content="<%= locals.ogDescription || (locals.metaDescription ? metaDescription : profile.role + ' based in ' + profile.location) %>">
+            <meta property="og:image"
+                content="<%= locals.ogImage || 'https://prachandaoli.com.np/images/og-default.jpg' %>">
+
+            <!-- Twitter -->
+            <meta property="twitter:card" content="summary_large_image">
+            <meta property="twitter:url" content="<%= locals.ogUrl || 'https://prachandaoli.com.np/' %>">
+            <meta property="twitter:title"
+                content="<%= locals.ogTitle || (locals.pageTitle ? locals.pageTitle : profile.name) %>">
+            <meta property="twitter:description"
+                content="<%= locals.ogDescription || (locals.metaDescription ? metaDescription : profile.role + ' based in ' + profile.location) %>">
+            <meta property="twitter:image"
+                content="<%= locals.ogImage || 'https://prachandaoli.com.np/images/og-default.jpg' %>">
             <script src="https://cdn.tailwindcss.com"></script>
             <link rel="stylesheet" href="/css/style.css">
             <script>

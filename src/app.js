@@ -13,6 +13,13 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.use('/', publicRoutes);
+app.use('/', require('./routes/sitemap.routes'));
+
+// Robots.txt
+app.get('/robots.txt', (req, res) => {
+    res.type('text/plain');
+    res.send("User-agent: *\nAllow: /\nSitemap: https://prachandaoli.com.np/sitemap.xml");
+});
 
 // 404 Handler
 app.use((req, res) => {
