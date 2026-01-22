@@ -37,7 +37,7 @@
             "JWT"
         ],
         "github": "https://github.com/prachanda980/imdb-clone",
-        "live": null
+        "live": "https://imdb-clone-taw8.onrender.com/api/schema/swagger-ui/"
     },
     {
         "id": "real-time-messenger",
