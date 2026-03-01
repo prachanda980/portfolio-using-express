@@ -71,5 +71,52 @@
         ],
         "github": "https://github.com/prachanda980",
         "live": null
+    },
+    {
+        "id": "california-house-price",
+        "title": "California House Price Prediction",
+        "type": "Machine Learning Project",
+        "description": "End-to-end ML project predicting house prices in California using 1990 census data. Achieved 73% variance explanation using tuned Gradient Boosting with comprehensive feature engineering and model optimization.",
+        "highlights": [
+            "Engineered meaningful features (rooms per house ratio, population density) that outperformed raw counts",
+            "Tested 5 ML models (Linear Regression, Decision Tree, Random Forest, SVM, Gradient Boosting) with cross-validation to identify optimal approach",
+            "Optimized Gradient Boosting via GridSearchCV (81 hyperparameter combinations) achieving R² = 0.73 and RMSE = $59k",
+            "Discovered median income explains 52-60% of house price variance alone; geographic location adds 17% premium",
+            "Built production-ready pipeline with StandardScaler + SelectKBest + VotingRegressor ensuring no data leakage",
+            "Demonstrated tuned single model (R² = 0.73) outperforms ensemble voting (R² = 0.70)"
+        ],
+        "techStack": [
+            "Python",
+            "Scikit-learn",
+            "Pandas",
+            "NumPy",
+            "Matplotlib",
+            "Seaborn",
+            "Jupyter",
+            "GridSearchCV"
+        ],
+        "keyInsights": {
+            "dataSize": "20,640 records from 1990 California census",
+            "modelPerformance": "Tuned Gradient Boosting - R² 0.73, RMSE $59k",
+            "topFeatures": ["Median Income (52-60%)", "Ocean Proximity (17%)", "Latitude (7-9%)", "Housing Age (6%)", "Rooms per House (4%)"],
+            "crossValidationRMSE": "60.0k ± 713"
+        },
+        "technicalApproach": {
+            "dataPreprocessing": "SimpleImputer (median for numerical, mode for categorical) + OneHotEncoder",
+            "featureScaling": "StandardScaler for better SVM performance and outlier handling",
+            "featureSelection": "SelectKBest picked top 10 features; dropped redundant Longitude, Population, Households",
+            "validation": "5-fold cross-validation on all models",
+            "optimization": "GridSearchCV tested 81 parameter combinations; best: n_estimators=150, max_depth=7, learning_rate=0.05"
+        },
+        "lessons": [
+            "Income dominates prediction - single feature explains half the variance",
+            "Location matters significantly - coastal premium is real and quantifiable",
+            "Hyperparameter tuning beats ensemble averaging for this dataset",
+            "73% R² is respectable given limited features - real models need richer data (crime, schools, transit)",
+            "Feature engineering (ratios) outperforms raw counts"
+        ],
+        "github": "https://github.com/prachanda980",
+        "live": null,
+        "notebook": "house_price_ok.ipynb"
     }
 ]
