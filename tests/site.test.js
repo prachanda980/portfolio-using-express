@@ -120,9 +120,10 @@ test('About section uses the approved text and four-item grid', async () => {
 test('experience matches the verified entries', async () => {
     const html = await (await get('/')).text();
     assert.match(html, /Develop and customize Odoo 19 modules\./);
-    assert.match(html, /Worked with PostgreSQL and query optimization\./);
+    assert.match(html, /Learned PostgreSQL and query optimization techniques\./);
     assert.match(html, /Designed, built and deployed a Public Library Resource Management System using Odoo 13\./);
     assert.match(html, /Practiced SQL query writing and debugging\./);
+    assert.match(html, /AMNIL Technologies Pvt\. Ltd\. <span class="faint">&middot; Internship<\/span>/);
     assert.match(html, /<h3 class="job-role">\.NET Developer<\/h3>/);
 });
 

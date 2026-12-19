@@ -21,6 +21,7 @@
             "company": "DFW IT Partner",
             "role": "Full Stack Engineer",
             "period": "April 2026 – Present",
+            "type": null,
             "location": null,
             "highlights": [
                 "Develop and customize Odoo 19 modules.",
@@ -42,31 +43,38 @@
             "company": "Bajra Technologies",
             "role": "Backend Developer Trainee",
             "period": "March 2025 – June 2025",
+            "type": "Full-time",
             "location": "Kathmandu, Nepal",
             "highlights": [
-                "Worked with PostgreSQL and query optimization.",
+                "Learned PostgreSQL and query optimization techniques.",
                 "Designed, built and deployed a Public Library Resource Management System using Odoo 13."
             ],
             "tech": [
                 "Python",
+                "Django",
                 "JavaScript",
                 "PostgreSQL",
-                "Odoo 13"
+                "Odoo 13",
+                "Git"
             ]
         },
         {
             "company": "AMNIL Technologies Pvt. Ltd.",
             "role": ".NET Developer",
             "period": "March 2024 – June 2024",
+            "type": "Internship",
             "location": "Lalitpur, Nepal",
             "highlights": [
-                "Worked with SQL, .NET Core and WinForms.",
+                "Learned SQL, .NET Core, WinForms and .NET during the internship.",
                 "Practiced SQL query writing and debugging."
             ],
             "tech": [
-                "SQL",
+                "C#",
                 ".NET Core",
-                "WinForms"
+                ".NET Framework",
+                "WinForms",
+                "SQL",
+                "Microsoft SQL Server"
             ]
         }
     ],

@@ -70,7 +70,7 @@
                             <% if (i === 0) { %><b class="now-pill">Current</b><% } %>
                         </p>
                         <h3 class="job-role"><%= job.role %></h3>
-                        <p class="job-company"><%= job.company %><% if (job.location) { %> <span class="faint">&middot; <%= job.location %></span><% } %></p>
+                        <p class="job-company"><%= job.company %><% if (job.type) { %> <span class="faint">&middot; <%= job.type %></span><% } %><% if (job.location) { %> <span class="faint">&middot; <%= job.location %></span><% } %></p>
                         <ul class="dashes">
                             <% job.highlights.forEach((h) => { %><li><%= h %></li><% }); %>
                         </ul>
