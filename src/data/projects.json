@@ -1,122 +1,57 @@
 [
     {
-        "id": "public-library-odoo",
-        "title": "Public Library Resource Management System",
-        "type": "Odoo Project",
-        "description": "A user-friendly, scalable system built with Odoo 13 to efficiently manage books, users, and reservations for public libraries.",
+        "id": "django-ecommerce",
+        "title": "E-Commerce Platform with Concurrency-Safe Checkout",
+        "kind": "Backend",
+        "summary": "A Django e-commerce backend built to keep stock accurate when many customers buy at once.",
         "highlights": [
-            "Implemented multi-company architecture to ensure each library operates independently while being centrally manageable.",
-            "Developed role-based access for Normal, Library, and Admin users with real-time borrowing and reservation tracking.",
-            "Integrated barcode scanning and auto-conflict checks for study room reservations."
+            "Checkout runs in an atomic transaction and locks product rows with select_for_update() to prevent overselling.",
+            "Stock changes are pushed to every open browser in real time over WebSockets (Django Channels).",
+            "Order emails are sent in the background with Celery and Redis; the stack runs in Docker."
         ],
-        "techStack": [
+        "tech": [
+            "Django",
+            "PostgreSQL",
+            "Redis",
+            "Celery",
+            "Django Channels",
+            "Docker"
+        ],
+        "github": "https://github.com/prachanda980/django-ecommerce"
+    },
+    {
+        "id": "library-management-odoo",
+        "title": "Public Library Resource Management System",
+        "kind": "Odoo 13",
+        "summary": "An Odoo module for managing books, borrowing and study-room reservations across several libraries. Built during my traineeship at Bajra Technologies.",
+        "highlights": [
+            "Multi-company setup keeps each library's data separate, with role-based access for normal, library and admin users.",
+            "Barcode-assisted borrowing and a calendar for study-room reservations with overlap checks.",
+            "Custom client actions in JavaScript and QWeb for the dashboard, book details and booking views."
+        ],
+        "tech": [
             "Odoo 13",
             "Python",
             "PostgreSQL",
             "XML",
             "JavaScript"
         ],
-        "github": "https://github.com/prachanda980/public-library-resource-management",
-        "live": null
+        "github": "https://github.com/prachanda980/public-library-resource-management"
     },
     {
         "id": "imdb-clone-api",
-        "title": "IMDb Clone API - Scalable Backend",
-        "type": "Personal Project",
-        "description": "Architected a RESTful API with JWT authentication and complex database relationships (Movies, Crew, Actors).",
+        "title": "IMDb Clone API",
+        "kind": "REST API",
+        "summary": "A documented REST API for a movie database with authentication, caching and rate limiting.",
         "highlights": [
-            "Achieved sub-millisecond read times by implementing Redis caching and optimized ORM queries using prefetch_related.",
-            "Integrated Celery with Redis Broker to handle asynchronous background tasks like welcome emails.",
-            "Deployed using Docker containers ensuring environment consistency across development and production."
+            "JWT authentication, Redis caching on read-heavy endpoints and per-user rate limits.",
+            "Interactive Swagger and ReDoc documentation, automated tests and a Render deployment blueprint."
         ],
-        "techStack": [
-            "Django",
-            "Redis",
-            "Celery",
-            "Docker",
-            "JWT"
-        ],
-        "github": "https://github.com/prachanda980/imdb-clone",
-        "live": "https://imdb-clone-taw8.onrender.com/api/schema/swagger-ui/"
-    },
-    {
-        "id": "real-time-messenger",
-        "title": "Real-Time Messenger App",
-        "type": "Personal Project",
-        "description": "Developed a full-duplex chat application supporting instant messaging and persistent chat history for users.",
-        "highlights": [
-            "Implemented real-time features including user presence (Online/Offline) and typing indicators using WebSockets.",
-            "Designed a secure friend request system with real-time notifications using an event-driven architecture."
-        ],
-        "techStack": [
-            "Django Channels",
-            "WebSockets",
+        "tech": [
+            "Django REST Framework",
+            "PostgreSQL",
             "Redis"
         ],
-        "github": "https://github.com/prachanda980/chat-app",
-        "live": null
-    },
-    {
-        "id": "npl-2024-analysis",
-        "title": "NPL 2024 Data Analysis",
-        "type": "Data Analysis Project",
-        "description": "Analyzed league financial data to visualize team spending efficiency, player salary distribution, and role-based contribution.",
-        "highlights": [
-            "Processed complex datasets to identify 'Moneyball' style insights, highlighting high-value players."
-        ],
-        "techStack": [
-            "Python",
-            "Pandas",
-            "Matplotlib"
-        ],
-        "github": "https://github.com/prachanda980",
-        "live": null
-    },
-    {
-        "id": "california-house-price",
-        "title": "California House Price Prediction",
-        "type": "Machine Learning Project",
-        "description": "End-to-end ML project predicting house prices in California using 1990 census data. Achieved 73% variance explanation using tuned Gradient Boosting with comprehensive feature engineering and model optimization.",
-        "highlights": [
-            "Engineered meaningful features (rooms per house ratio, population density) that outperformed raw counts",
-            "Tested 5 ML models (Linear Regression, Decision Tree, Random Forest, SVM, Gradient Boosting) with cross-validation to identify optimal approach",
-            "Optimized Gradient Boosting via GridSearchCV (81 hyperparameter combinations) achieving R² = 0.73 and RMSE = $59k",
-            "Discovered median income explains 52-60% of house price variance alone; geographic location adds 17% premium",
-            "Built production-ready pipeline with StandardScaler + SelectKBest + VotingRegressor ensuring no data leakage",
-            "Demonstrated tuned single model (R² = 0.73) outperforms ensemble voting (R² = 0.70)"
-        ],
-        "techStack": [
-            "Python",
-            "Scikit-learn",
-            "Pandas",
-            "NumPy",
-            "Matplotlib",
-            "Seaborn",
-            "Jupyter",
-            "GridSearchCV"
-        ],
-        "keyInsights": {
-            "dataSize": "20,640 records from 1990 California census",
-            "modelPerformance": "Tuned Gradient Boosting - R² 0.73, RMSE $59k",
-            "topFeatures": ["Median Income (52-60%)", "Ocean Proximity (17%)", "Latitude (7-9%)", "Housing Age (6%)", "Rooms per House (4%)"],
-            "crossValidationRMSE": "60.0k ± 713"
-        },
-        "technicalApproach": {
-            "dataPreprocessing": "SimpleImputer (median for numerical, mode for categorical) + OneHotEncoder",
-            "featureScaling": "StandardScaler for better SVM performance and outlier handling",
-            "featureSelection": "SelectKBest picked top 10 features; dropped redundant Longitude, Population, Households",
-            "validation": "5-fold cross-validation on all models",
-            "optimization": "GridSearchCV tested 81 parameter combinations; best: n_estimators=150, max_depth=7, learning_rate=0.05"
-        },
-        "lessons": [
-            "Income dominates prediction - single feature explains half the variance",
-            "Location matters significantly - coastal premium is real and quantifiable",
-            "Hyperparameter tuning beats ensemble averaging for this dataset",
-            "73% R² is respectable given limited features - real models need richer data (crime, schools, transit)",
-            "Feature engineering (ratios) outperforms raw counts"
-        ],
-        "github": "https://github.com/prachanda980",
-        "live": null,
-        "notebook": "house_price_ok.ipynb"
+        "github": "https://github.com/prachanda980/imdb-clone"
     }
 ]

@@ -1,56 +1,36 @@
-# Portfolio & CV Website
+# Prachanda Oli – Portfolio
 
-A high-performance, cinematic Personal Portfolio and CV website built with **Node.js**, **Express**, **EJS**, and **Tailwind CSS**.
+Personal portfolio for Prachanda Oli, Full Stack Engineer: https://prachandaoli.com.np/
 
-## 🚀 Features
+Built with Node.js, Express and EJS. Plain CSS and JavaScript, no build step. Fonts are self-hosted.
 
-*   **Cinematic UI**: "Spotlight" theme with a dark, immersive background and 3D text effects.
-*   **Responsive Design**: Fully responsive layout optimized for all devices.
-*   **Glassmorphism**: Premium glass-like cards and containers.
-*   **Static Content**: Easy-to-manage content via JSON files (`src/data/`).
-*   **Blog System**: Paginated blog section with "Read More" modal functionality.
-*   **SEO Friendly**: Server-side rendered views.
-*   **Vercel Ready**: Pre-configured for seamless deployment.
+## Run locally
 
-## 🛠️ Tech Stack
-
-*   **Runtime**: Node.js
-*   **Framework**: Express.js
-*   **View Engine**: EJS
-*   **Styling**: Tailwind CSS (CDN)
-*   **Deployment**: Vercel
-
-
-## ⚡ Getting Started
-
-### 1. Clone the repository
-```bash
-git clone git@github.com:prachanda980/portfolio-using-express.git
-cd portfolio-using-express
-```
-
-### 2. Install Dependencies
 ```bash
 npm install
+npm start      # http://localhost:3000
+npm test       # node:test, no extra tooling
 ```
 
-### 3. Run Locally
-```bash
-npm start
+Set `PORT` to use another port (see `.env.example`).
+
+## Structure
+
 ```
-Visit `http://localhost:3000` to view the app.
+src/
+  app.js, server.js        Express app and entry point (exported for Vercel)
+  routes/                  Home, /blog redirects, sitemap.xml
+  controllers/             Page rendering and SEO values
+  data/                    profile.json and projects.json hold all content
+  views/                   EJS layouts, partials and the home page
+  public/                  CSS, JS, fonts, favicons, social image
+tests/site.test.js         Routes, SEO tags, JSON-LD, sitemap, robots, assets
+```
 
-## 📝 Configuration
+## Editing content
 
-### Updating Content
-Edit the JSON files in `src/data/` to update your portfolio content:
-*   `profile.json`: Personal info, skills, experience, visual links.
-*   `projects.json`: List of projects.
-*   `blog.json`: Blog posts.
+Change `src/data/profile.json` (about, experience, skills, education, contact) or `src/data/projects.json`. The sitemap date follows the last change to `profile.json`.
 
-## 🚀 Deployment (Vercel)
+## Deployment
 
-1.  Push your changes to GitHub.
-2.  Import the project in Vercel.
-3.  Vercel will automatically detect the configuration from `vercel.json` and deploy.
-4.  Add your custom domain in Vercel Settings > Domains.
+Deployed on Vercel; `vercel.json` routes every request to `src/server.js`. `/robots.txt` and `/sitemap.xml` are generated from `profile.json`. The old `/blog` URLs redirect to the homepage with a 301.

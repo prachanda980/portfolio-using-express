@@ -1,285 +1,208 @@
 <%- include('layouts/top') %>
+<%
+    const year = new Date().getFullYear();
+    const nameParts = profile.name.split(' ');
+    const first = nameParts.slice(0, -1).join(' ');
+    const last = nameParts[nameParts.length - 1];
+%>
 
-    <!-- Hero Section with 3D Text -->
-    <section id="home" class="min-h-[85vh] flex flex-col justify-center items-center text-center px-4">
-        <div class="animate-fade-in space-y-8">
-            <h2 class="text-blue-500 font-mono tracking-widest text-sm uppercase">Hello 🙏</h2>
+    <!-- Hero -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+            <p class="hero-kicker mono"><span>(Portfolio <%= year %>)</span><span><%= profile.location %></span></p>
 
+            <h1 class="hero-name" id="hero-title">
+                <span class="mask"><span class="rise" style="--d:.05s"><%= first %></span></span>
+                <span class="mask"><span class="rise it" style="--d:.17s"><%= last %></span></span>
+            </h1>
 
+            <div class="hero-lower">
+                <div class="hero-now rise-fade" style="--d:.5s">
+                    <p class="mono label">Currently</p>
+                    <p class="now-role"><%= profile.experience[0].role %></p>
+                    <p class="now-company">at <%= profile.experience[0].company %></p>
+                </div>
+                <div class="hero-statement rise-fade" style="--d:.62s">
+                    <p class="statement-text"><%= profile.headline %></p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#projects"><span>View projects</span><i aria-hidden="true">&darr;</i></a>
+                        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-            <p class="text-xl md:text-2xl text-slate-400 max-w-2xl mx-auto font-light">
-                I am <strong class="text-white font-medium">
-                    <%= profile.name %>
-                        </h1>
+    </section>
 
-                        <div class="h-12 flex justify-center items-center mt-4">
-                            <p class="text-xl md:text-3xl text-slate-300 font-light flex gap-2 items-center">
-                                I am a
-                                <span id="typing-text"
-                                    class="text-blue-400 font-bold border-r-2 border-blue-500 pr-1 animate-pulse">Backend
-                                    Developer</span>
-                            </p>
-                        </div>
-
-                        <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light mt-6">
-                            <%= profile.role %> based in <%= profile.location %>.
-                        </p>
-
-                        <!-- Hero Social Links -->
-                        <div class="flex justify-center gap-6 mt-8">
-                            <% if (profile.social && profile.social.github) { %>
-                                <a href="<%= profile.social.github %>" target="_blank"
-                                    class="text-slate-400 hover:text-white transition transform hover:scale-110">
-                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                    </svg>
-                                </a>
-                                <% } %>
-                                    <% if (profile.social && profile.social.linkedin) { %>
-                                        <a href="<%= profile.social.linkedin %>" target="_blank"
-                                            class="text-slate-400 hover:text-white transition transform hover:scale-110">
-                                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                                            </svg>
-                                        </a>
-                                        <% } %>
-                        </div>
-
-                        <div class="pt-12">
-                            <a href="#projects"
-                                class="px-8 py-3.5 rounded-full border border-blue-500/30 text-white font-bold transition-all duration-300 hover:bg-blue-600 hover:border-blue-600 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25">
-                                View Selected Works
-                            </a>
-                        </div>
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container section-grid">
+            <header class="section-side">
+                <span class="section-index mono">01</span>
+                <h2 id="about-title">About</h2>
+            </header>
+            <div class="section-main">
+                <p class="intro reveal"><%= profile.about[0] %></p>
+                <p class="prose reveal"><%= profile.about[1] %></p>
+                <dl class="facts reveal">
+                    <div><dt>Role</dt><dd><%= profile.role %></dd></div>
+                    <div><dt>Company</dt><dd><%= profile.experience[0].company %></dd></div>
+                    <div><dt>Based in</dt><dd><%= profile.location %></dd></div>
+                    <div><dt>Core technologies</dt><dd><%= profile.coreTech %></dd></div>
+                </dl>
+            </div>
         </div>
     </section>
 
-    <div class="container mx-auto px-6 max-w-6xl pb-24 space-y-32">
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="container section-grid">
+            <header class="section-side">
+                <span class="section-index mono">02</span>
+                <h2 id="experience-title">Experience</h2>
+            </header>
+            <ol class="section-main timeline">
+                <% profile.experience.forEach((job, i) => { %>
+                    <li class="job reveal<%= i === 0 ? ' current' : '' %>">
+                        <span class="job-dot" aria-hidden="true"></span>
+                        <p class="job-period mono">
+                            <%= job.period %>
+                            <% if (i === 0) { %><b class="now-pill">Current</b><% } %>
+                        </p>
+                        <h3 class="job-role"><%= job.role %></h3>
+                        <p class="job-company"><%= job.company %><% if (job.location) { %> <span class="faint">&middot; <%= job.location %></span><% } %></p>
+                        <ul class="dashes">
+                            <% job.highlights.forEach((h) => { %><li><%= h %></li><% }); %>
+                        </ul>
+                        <ul class="chips" aria-label="Technologies">
+                            <% job.tech.forEach((t) => { %><li><%= t %></li><% }); %>
+                        </ul>
+                    </li>
+                <% }); %>
+            </ol>
+        </div>
+    </section>
 
-        <!-- About Section -->
-        <section id="about" class="grid md:grid-cols-2 gap-16 items-start reveal">
-            <div class="space-y-6">
-                <h2 class="text-4xl font-bold text-white flex items-center gap-3">
-                    <span class="w-8 h-1 bg-blue-600"></span> About
-                </h2>
-                <div class="glass-dark p-8 rounded-2xl text-lg text-slate-300 leading-relaxed font-light">
-                    <p class="mb-6">
-                        Hi, I am Prachanda Oli, a Software Engineer and Python Developer based in Nepal. Unlike the
-                        politicians, I build Odoo modules and Machine Learning models. I graduated in 2024 and
-                        specialize in Django ORM and Data Structures.
-                    </p>
-                    <p class="mb-6">
-                        I love solving complex backend problems and optimizing database queries.
-                    </p>
-
-                    <!-- Skills Grid -->
-                    <div class="space-y-4 pt-6 border-t border-white/10">
-                        <h3 class="text-sm font-mono text-blue-400 uppercase tracking-widest">Core Technologies</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <% Object.values(skills).flat().slice(0, 10).forEach(skill=> { %>
-                                <span
-                                    class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs text-slate-200">
-                                    <%= skill %>
-                                </span>
-                                <% }); %>
-                        </div>
-                    </div>
+    <!-- Projects -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+            <header class="wide-head reveal">
+                <div>
+                    <span class="section-index mono">03</span>
+                    <h2 id="projects-title">Selected <em>projects</em></h2>
                 </div>
-            </div>
+                <p class="mono small faint">(<%= String(projects.length).padStart(2, '0') %>) Backend &amp; ERP</p>
+            </header>
 
-            <div class="space-y-8">
-                <h3 class="text-2xl font-bold text-white mb-6">Experience</h3>
-                <div class="space-y-6">
-                    <% experience.forEach(job=> { %>
-                        <div class="glass-dark p-6 rounded-xl hover:bg-white/5 transition border-l-2 border-l-blue-600">
-                            <div class="flex justify-between items-baseline mb-2">
-                                <h4 class="text-xl font-bold text-white">
-                                    <%= job.company %>
-                                </h4>
-                                <span class="text-sm font-mono text-blue-400">
-                                    <%= job.period %>
-                                </span>
-                            </div>
-                            <p class="text-slate-400 text-sm mb-4">
-                                <%= job.role %> | <%= job.location %>
-                            </p>
-                            <ul class="list-none space-y-2">
-                                <% if (job.highlights) { %>
-                                    <% job.highlights.forEach(h=> { %>
-                                        <li
-                                            class="text-sm text-slate-500 pl-4 relative before:content-['▹'] before:absolute before:left-0 before:text-blue-600">
-                                            <%= h %>
-                                        </li>
-                                        <% }); %>
-                                            <% } %>
+            <div class="project-list">
+                <% projects.forEach((project, i) => { %>
+                    <article class="project reveal<%= i % 2 ? ' flip' : '' %>">
+                        <div class="p-main">
+                            <p class="p-index mono"><span class="p-num">0<%= i + 1 %></span><span class="p-kind"><%= project.kind %></span></p>
+                            <h3 class="p-title"><%= project.title %></h3>
+                            <p class="p-summary"><%= project.summary %></p>
+                            <ul class="dashes">
+                                <% project.highlights.forEach((h) => { %><li><%= h %></li><% }); %>
                             </ul>
                         </div>
-                        <% }); %>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="reveal">
-            <h2 class="text-4xl font-bold text-white flex items-center gap-3 mb-16">
-                <span class="w-8 h-1 bg-blue-600"></span> Selected Projects
-            </h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <% projects.forEach((project, index)=> { %>
-                    <div
-                        class="glass-dark p-8 rounded-2xl group relative overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-900/20">
-                        <div
-                            class="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition duration-500 translate-x-4 group-hover:translate-x-0">
-                            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                            </svg>
-                        </div>
-
-                        <span
-                            class="text-xs font-mono text-blue-500 mb-2 block border w-fit px-2 py-0.5 rounded border-blue-500/30">
-                            <%= project.type %>
-                        </span>
-
-                        <h3 class="text-3xl font-bold text-white mb-4 group-hover:text-blue-400 transition">
-                            <%= project.title %>
-                        </h3>
-
-                        <p class="text-slate-400 mb-8 font-light leading-relaxed">
-                            <%= project.description %>
-                        </p>
-
-                        <div class="flex flex-wrap gap-3 mt-auto">
-                            <% project.techStack.forEach(tech=> { %>
-                                <span class="text-xs font-mono text-slate-500">
-                                    <%= tech %>
-                                </span>
-                                <% }); %>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="flex gap-4 mt-6 relative z-20">
-                            <% if (project.github) { %>
-                                <a href="<%= project.github %>" target="_blank" rel="noopener noreferrer"
-                                    class="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-sm text-slate-300 hover:text-white transition-all duration-300 group/btn">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                    </svg>
-                                    <span>GitHub</span>
-                                </a>
+                        <aside class="p-panel" aria-label="<%= project.title %> details">
+                            <dl>
+                                <div>
+                                    <dt>Type</dt>
+                                    <dd><%= project.kind %></dd>
+                                </div>
+                                <div>
+                                    <dt>Stack</dt>
+                                    <dd>
+                                        <ul class="chips tight">
+                                            <% project.tech.forEach((t) => { %><li><%= t %></li><% }); %>
+                                        </ul>
+                                    </dd>
+                                </div>
+                            </dl>
+                            <div class="p-links">
+                                <% if (project.github) { %>
+                                    <a class="p-link" href="<%= project.github %>" target="_blank" rel="noopener noreferrer"
+                                        aria-label="<%= project.title %> source code on GitHub"><span>Source code</span><i aria-hidden="true">&nearr;</i></a>
                                 <% } %>
-                                    <% if (project.live) { %>
-                                        <a href="<%= project.live %>" target="_blank" rel="noopener noreferrer"
-                                            class="flex items-center gap-2 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 rounded-lg text-sm text-blue-400 hover:text-blue-300 transition-all duration-300 group/btn">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                            </svg>
-                                            <span>Live Demo</span>
-                                        </a>
-                                        <% } %>
-                        </div>
+                                <% if (project.live) { %>
+                                    <a class="p-link alt" href="<%= project.live %>" target="_blank" rel="noopener noreferrer"
+                                        aria-label="<%= project.title %> live demo"><span>Live demo</span><i aria-hidden="true">&nearr;</i></a>
+                                <% } %>
+                            </div>
+                        </aside>
+                    </article>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container section-grid">
+            <header class="section-side">
+                <span class="section-index mono">04</span>
+                <h2 id="skills-title">Technical skills</h2>
+            </header>
+            <div class="section-main skill-table">
+                <% profile.skills.forEach((group) => { %>
+                    <div class="skill-row reveal">
+                        <h3 class="mono"><%= group.group %></h3>
+                        <ul class="skill-items">
+                            <% group.items.forEach((item) => { %><li><%= item %></li><% }); %>
+                        </ul>
                     </div>
+                <% }); %>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="section" id="education" aria-labelledby="education-title">
+        <div class="container section-grid">
+            <header class="section-side">
+                <span class="section-index mono">05</span>
+                <h2 id="education-title">Education &amp; certifications</h2>
+            </header>
+            <div class="section-main edu-grid">
+                <div class="reveal">
+                    <h3 class="mono label">Education</h3>
+                    <% profile.education.forEach((edu) => { %>
+                        <p class="edu-title"><%= edu.degree %></p>
+                        <p class="muted"><%= edu.institution %><% if (edu.location) { %>, <%= edu.location %><% } %></p>
+                        <p class="mono small faint"><%= edu.period %></p>
                     <% }); %>
-            </div>
-        </section>
-
-        <!-- Education & Certs Grid -->
-        <section class="grid md:grid-cols-2 gap-16 reveal">
-            <div>
-                <h2 class="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-4">Education</h2>
-                <div class="space-y-6">
-                    <% if (profile.education) { %>
-                        <% profile.education.forEach(edu=> { %>
-                            <div class="glass-dark p-6 rounded-xl">
-                                <h4 class="text-lg font-bold text-white">
-                                    <%= edu.institution %>
-                                </h4>
-                                <p class="text-blue-400 text-sm">
-                                    <%= edu.degree %>
-                                </p>
-                                <p class="text-xs text-slate-500 mt-2 font-mono">
-                                    <%= edu.period %>
-                                </p>
-                            </div>
-                            <% }); %>
-                                <% } %>
+                </div>
+                <div class="reveal">
+                    <h3 class="mono label">Certification</h3>
+                    <% profile.certifications.forEach((cert) => { %>
+                        <p class="edu-title"><%= cert.name %></p>
+                        <p class="muted"><%= cert.issuer %></p>
+                        <p class="mono small faint"><%= cert.date %></p>
+                    <% }); %>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div>
-                <h2 class="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-4">Certifications</h2>
-                <div class="glass-dark p-6 rounded-xl mb-6">
-                    <ul class="space-y-3">
-                        <% if (profile.certifications) { %>
-                            <% profile.certifications.forEach(cert=> { %>
-                                <li class="flex items-center gap-3 text-slate-300 text-sm">
-                                    <span class="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
-                                    <%= cert %>
-                                </li>
-                                <% }); %>
-                                    <% } %>
-                    </ul>
-                </div>
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container section-grid">
+            <header class="section-side">
+                <span class="section-index mono">06</span>
+                <h2 id="contact-title">Contact</h2>
+            </header>
+            <div class="section-main reveal">
+                <p class="contact-lead">Have a project, a question or an opportunity in mind? <em>Let&rsquo;s talk.</em></p>
+                <a class="contact-mail" href="mailto:<%= profile.contact.email %>">
+                    <span><%= profile.contact.email %></span><i aria-hidden="true">&nearr;</i>
+                </a>
+                <ul class="hero-links">
+                    <li><a href="<%= profile.social.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a></li>
+                    <li><a href="<%= profile.social.github %>" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></li>
+                </ul>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Blog Section -->
-        <section id="blog" class="reveal">
-            <h2 class="text-4xl font-bold text-white flex items-center gap-3 mb-16">
-                <span class="w-8 h-1 bg-blue-600"></span> Writing
-            </h2>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <% if (blogs.length> 0) { %>
-                    <% blogs.forEach(blog=> { %>
-                        <article
-                            class="glass-dark p-8 rounded-xl group hover:border-blue-500/50 transition duration-300 flex flex-col h-full">
-                            <span class="text-slate-500 text-xs font-mono block mb-3">
-                                <%= blog.date %>
-                            </span>
-                            <h3 class="text-xl font-bold text-white mb-4 group-hover:text-blue-400 transition">
-                                <%= blog.title %>
-                            </h3>
-                            <p class="text-slate-400 text-sm line-clamp-3 mb-6 flex-grow">
-                                <%= blog.excerpt %>
-                            </p>
-                            <div class="mt-auto">
-                                <a href="/blog/<%= blog.slug %>"
-                                    class="read-more-btn text-blue-500 text-sm border-b border-transparent group-hover:border-blue-500 transition pb-1 inline-block">
-                                    Read Article
-                                </a>
-                            </div>
-                        </article>
-                        <% }); %>
-                            <% } %>
-            </div>
-
-            <!-- Pagination -->
-            <div class="flex justify-center items-center gap-6 mt-12">
-                <% if (pagination.hasPrev) { %>
-                    <a href="/?page=<%= pagination.prevPage %>#blog"
-                        class="text-slate-400 hover:text-white transition">&larr; Prev</a>
-                    <% } %>
-
-                        <span class="text-slate-600 font-mono text-xs">
-                            <%= pagination.currentPage %> / <%= pagination.totalPages %>
-                        </span>
-
-                        <% if (pagination.hasNext) { %>
-                            <a href="/?page=<%= pagination.nextPage %>#blog"
-                                class="text-slate-400 hover:text-white transition">Next &rarr;</a>
-                            <% } %>
-            </div>
-        </section>
-
-    </div>
-
-    </div>
-
-
-
-    <%- include('layouts/bottom') %>
+<%- include('layouts/bottom') %>

@@ -1,127 +1,103 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Mobile Menu Toggle Logic
-    const mobileBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const iconMenu = document.getElementById('icon-menu');
-    const iconClose = document.getElementById('icon-close');
+(function () {
+    'use strict';
 
-    function toggleMenu() {
-        if (!mobileMenu || !iconMenu || !iconClose) return;
+    var header = document.getElementById('site-header');
+    var btn = document.getElementById('menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Check if menu is currently closed (max-h-0)
-        const isClosed = mobileMenu.classList.contains('max-h-0');
-
-        if (isClosed) {
-            // Open Menu
-            mobileMenu.classList.remove('max-h-0', 'opacity-0');
-            mobileMenu.classList.add('max-h-screen', 'opacity-100');
-
-            iconMenu.classList.add('hidden');
-            iconClose.classList.remove('hidden');
-        } else {
-            // Close Menu
-            mobileMenu.classList.remove('max-h-screen', 'opacity-100');
-            mobileMenu.classList.add('max-h-0', 'opacity-0');
-
-            iconMenu.classList.remove('hidden');
-            iconClose.classList.add('hidden');
-        }
+    // ----- Mobile menu -----
+    function setMenu(open) {
+        if (!btn || !menu) return;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        menu.hidden = !open;
     }
-
-    if (mobileBtn) {
-        mobileBtn.addEventListener('click', toggleMenu);
-    }
-
-    // Close mobile menu when any link inside it is clicked
-    const mobileLinks = document.querySelectorAll('#mobile-menu a');
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            const isClosed = mobileMenu.classList.contains('max-h-0');
-            if (!isClosed) {
-                toggleMenu();
-            }
+    if (btn && menu) {
+        btn.addEventListener('click', function () {
+            setMenu(btn.getAttribute('aria-expanded') !== 'true');
         });
-    });
+        menu.addEventListener('click', function (e) {
+            if (e.target.closest('a')) setMenu(false);
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); }
+        });
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 860) setMenu(false);
+        });
+    }
 
-    // Smooth Scrolling for Anchors & Close Menu on Click
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
-            const target = document.getElementById(targetId);
-            if (target) {
-                // Close mobile menu if open
-                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                    toggleMenu(); // Use the same function to reset icons
+    // ----- Scroll reveal -----
+    var revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+        var revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    revealObserver.unobserve(entry.target);
                 }
-
-                target.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // Typing Animation Logic
-    const texts = ["Backend Developer", "Learning ML & AI"];
-    const typingElement = document.getElementById('typing-text');
-    let textIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typeSpeed = 100;
-
-    function type() {
-        if (!typingElement) return;
-
-        const currentText = texts[textIndex];
-
-        if (isDeleting) {
-            typingElement.textContent = currentText.substring(0, charIndex - 1);
-            charIndex--;
-            typeSpeed = 50;
-        } else {
-            typingElement.textContent = currentText.substring(0, charIndex + 1);
-            charIndex++;
-            typeSpeed = 100;
-        }
-
-        if (!isDeleting && charIndex === currentText.length) {
-            isDeleting = true;
-            typeSpeed = 2000; // Pause at end
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            textIndex = (textIndex + 1) % texts.length;
-            typeSpeed = 500; // Pause before typing next
-        }
-
-        setTimeout(type, typeSpeed);
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+    } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
     }
 
-    if (typingElement) {
-        type(); // Start
+    // ----- Active section highlight and header border -----
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="/#"], .mobile-menu a[href^="/#"]'));
+    var sections = ['about', 'experience', 'projects', 'skills', 'education', 'contact']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+    var currentId = null;
+
+    function setActive(id) {
+        if (id === currentId) return;
+        currentId = id;
+        links.forEach(function (a) {
+            var active = a.getAttribute('href') === '/#' + id;
+            a.classList.toggle('active', active);
+            if (active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
     }
 
-
-
-    // Scroll Reveal Animation using IntersectionObserver
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove('reveal-hidden');
-                entry.target.classList.add('reveal-visible');
-                observer.unobserve(entry.target);
-            }
+    function updateSpy() {
+        if (!sections.length) return;
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        var line = window.innerHeight * 0.4;
+        var id = null;
+        sections.forEach(function (s) {
+            if (s.getBoundingClientRect().top <= line) id = s.id;
         });
-    }, observerOptions);
+        if (atBottom) id = sections[sections.length - 1].id;
+        setActive(id);
+    }
 
-    document.querySelectorAll('.reveal').forEach(el => {
-        el.classList.add('reveal-hidden');
-        observer.observe(el);
+    function onScroll() {
+        if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+        updateSpy();
+    }
+
+    // One rAF-throttled handler keeps scrolling cheap.
+    var ticking = false;
+    function requestUpdate() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+    }
+    onScroll();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+
+    // ----- Same-page links: smooth scroll without a full reload -----
+    document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            var hash = a.getAttribute('href').replace(/^\//, '');
+            var target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+            if (!target || window.location.pathname !== '/') return;
+            e.preventDefault();
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            history.replaceState(null, '', hash);
+        });
     });
-});
+})();

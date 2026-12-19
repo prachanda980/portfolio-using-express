@@ -1,81 +1,79 @@
-<!DOCTYPE html>
+<%
+    const sameAs = [profile.social.linkedin, profile.social.github].filter(Boolean);
+    const current = profile.experience[0];
+    const jsonLd = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            '@id': profile.siteUrl + '/#person',
+            name: profile.name,
+            jobTitle: profile.role,
+            url: profile.siteUrl + '/',
+            email: 'mailto:' + profile.contact.email,
+            image: seo.image,
+            description: seo.description,
+            address: { '@type': 'PostalAddress', addressLocality: 'Lalitpur', addressCountry: 'NP' },
+            worksFor: { '@type': 'Organization', name: current.company },
+            alumniOf: { '@type': 'EducationalOrganization', name: profile.education[0].institution },
+            knowsAbout: ['Odoo', 'Python', 'PostgreSQL', 'JavaScript', 'XML', 'OWL', 'REST APIs', 'FastAPI', '.NET', 'C#'],
+            sameAs: sameAs
+        },
+        {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': profile.siteUrl + '/#website',
+            url: profile.siteUrl + '/',
+            name: profile.name + ' – Portfolio',
+            inLanguage: 'en',
+            publisher: { '@id': profile.siteUrl + '/#person' }
+        }
+    ];
+    const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+%><!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="-NMpX7pYD7w3qVjdGqErJymNG2Y62slAwFx3MGIJr9Q" />
-    <title>
-        <%= locals.pageTitle ? locals.pageTitle : "Prachanda Oli | Python & Odoo Developer in Nepal" %>
-    </title>
-    <meta name="keywords"
-        content="Prachanda Oli Python Developer, Prachanda Oli Portfolio, Python Developer in Nepal, Odoo Developer Prachanda Oli, Machine Learning Engineer Nepal, Best Odoo ERP Developer in Nepal, Django Advanced ORM Expert Prachanda, Hire Python Backend Engineer Nepal, Prachanda Oli Software Engineer Kathmandu, Deep Learning and CNN Projects Nepal, Prachanda Oli 2024 Graduate, Prachanda Oli PUBG Sensitivity Settings, IELTS Preparation Resources Nepal">
-    <% if (locals.metaDescription) { %>
-        <meta name="description" content="<%= metaDescription %>">
-        <% } %>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= seo.title %></title>
+    <meta name="description" content="<%= seo.description %>">
+    <meta name="author" content="<%= profile.name %>">
+    <meta name="robots" content="<%= seo.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' %>">
+    <meta name="theme-color" content="#09090b">
+    <meta name="color-scheme" content="dark">
+    <meta name="google-site-verification" content="-NMpX7pYD7w3qVjdGqErJymNG2Y62slAwFx3MGIJr9Q">
+    <link rel="canonical" href="<%= seo.canonical %>">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-            <!-- Open Graph / Facebook -->
-            <meta property="og:type" content="<%= locals.ogType || 'website' %>">
-            <meta property="og:url" content="<%= locals.ogUrl || 'https://prachandaoli.com.np/' %>">
-            <meta property="og:title"
-                content="<%= locals.ogTitle || (locals.pageTitle ? locals.pageTitle : profile.name) %>">
-            <meta property="og:description"
-                content="<%= locals.ogDescription || (locals.metaDescription ? metaDescription : profile.role + ' based in ' + profile.location) %>">
-            <meta property="og:image"
-                content="<%= locals.ogImage || 'https://prachandaoli.com.np/images/og-default.jpg' %>">
+    <meta property="og:site_name" content="<%= profile.name %>">
+    <meta property="og:type" content="<%= seo.type %>">
+    <meta property="og:title" content="<%= seo.title %>">
+    <meta property="og:description" content="<%= seo.description %>">
+    <meta property="og:url" content="<%= seo.canonical %>">
+    <meta property="og:image" content="<%= seo.image %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<%= seo.imageAlt %>">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<%= seo.title %>">
+    <meta name="twitter:description" content="<%= seo.description %>">
+    <meta name="twitter:image" content="<%= seo.image %>">
 
-            <!-- Twitter -->
-            <meta property="twitter:card" content="summary_large_image">
-            <meta property="twitter:url" content="<%= locals.ogUrl || 'https://prachandaoli.com.np/' %>">
-            <meta property="twitter:title"
-                content="<%= locals.ogTitle || (locals.pageTitle ? locals.pageTitle : profile.name) %>">
-            <meta property="twitter:description"
-                content="<%= locals.ogDescription || (locals.metaDescription ? metaDescription : profile.role + ' based in ' + profile.location) %>">
-            <meta property="twitter:image"
-                content="<%= locals.ogImage || 'https://prachandaoli.com.np/images/og-default.jpg' %>">
-            <script src="https://cdn.tailwindcss.com"></script>
-            <link rel="stylesheet" href="/css/style.css">
-            <script>
-                tailwind.config = {
-                    theme: {
-                        extend: {
-                            colors: {
-                                'cinema-black': '#050505',
-                                'cinema-blue': '#1e40af',
-                            },
-                            animation: {
-                                'fade-in': 'fadeIn 1s ease-out forwards',
-                            },
-                            keyframes: {
-                                fadeIn: {
-                                    '0%': { opacity: '0' },
-                                    '100%': { opacity: '1' },
-                                }
-                            }
-                        }
-                    }
-                }
-            </script>
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+
+    <script type="application/ld+json"><%- jsonLdText %></script>
 </head>
 
-<body class="antialiased relative selection:bg-blue-600 selection:text-white">
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="glow" aria-hidden="true"></div>
 
-    <!-- Cinematic Background -->
-    <div class="spotlight-bg">
-        <!-- SVG Waves -->
-        <svg class="waves" viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
-            <path class="wave-path"
-                d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-            </path>
-            <path class="wave-path" style="animation-delay: -2s; opacity: 0.3;"
-                d="M0,256L48,245.3C96,235,192,213,288,192C384,171,480,149,576,160C672,171,768,213,864,229.3C960,245,1056,235,1152,208C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-            </path>
-        </svg>
-    </div>
+    <%- include('../partials/navbar') %>
 
-    <!-- Main Content Wrapper -->
-    <div class="min-h-screen flex flex-col relative z-10">
-
-        <%- include('../partials/navbar') %>
-
-            <main class="flex-grow pt-20">
+    <main id="main">

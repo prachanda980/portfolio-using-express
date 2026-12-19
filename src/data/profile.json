@@ -1,82 +1,117 @@
 {
     "name": "Prachanda Oli",
-    "role": "Backend Software Developer",
-    "location": "Kathmandu, Nepal",
-    "tagline": "Backend-focused Software Developer with expertise in building high-performance scalable systems.",
-    "summary": "Backend-focused Software Developer with expertise in building high-performance scalable systems. Proficient in Python (Django, FastAPI) and .NET Core, with advanced skills in Redis caching, Celery, and SQL optimization. Proven track record of improving query performance and leading agile teams. Passionate about Algorithms, System Design, and Data Structures.",
+    "role": "Full Stack Engineer",
+    "location": "Lalitpur, Nepal",
+    "siteUrl": "https://prachandaoli.com.np",
+    "headline": "I develop backend functionality, customize business applications and build websites.",
+    "intro": "Full Stack Engineer at DFW IT Partner.",
+    "about": [
+        "I'm a Full Stack Engineer at DFW IT Partner based in Lalitpur, Nepal. I work with Python, PostgreSQL and Odoo, developing backend functionality, customizing business applications and building websites.",
+        "My development experience also includes FastAPI, .NET, C#, JavaScript, XML and REST APIs. I hold a Bachelor's degree in Information Technology from Academia International College."
+    ],
     "contact": {
-        "phone": "+977 9848739827",
         "email": "woliprachanda980@gmail.com"
     },
     "social": {
         "linkedin": "https://www.linkedin.com/in/prachanda-oli-dev",
-        "github": "https://github.com/prachanda980",
-        "twitter": "https://twitter.com/yourhandle"
+        "github": "https://github.com/prachanda980"
     },
     "experience": [
         {
-            "company": "Bajra Technologies",
-            "location": "Kathmandu, Nepal",
-            "role": "Backend Developer Trainee (Team Lead)",
-            "period": "March 2025 – June 2025",
+            "company": "DFW IT Partner",
+            "role": "Full Stack Engineer",
+            "period": "April 2026 – Present",
+            "location": null,
             "highlights": [
-                "Led a 12-member agile team to deliver the BTP Game project two weeks ahead of schedule, managing sprint planning and code reviews.",
-                "Enhanced performance by optimizing PostgreSQL query execution through advanced indexing strategies, query refactoring, and ORM optimization.",
-                "Built a Public Library Resource Management System using Odoo 13 to streamline operations for community and city libraries."
+                "Develop and customize Odoo 19 modules.",
+                "Build Python backend functionality using PostgreSQL.",
+                "Develop websites for distributor customers.",
+                "Work with JavaScript, XML, OWL and REST APIs."
+            ],
+            "tech": [
+                "Python",
+                "Odoo 19",
+                "PostgreSQL",
+                "JavaScript",
+                "XML",
+                "OWL",
+                "REST APIs"
+            ]
+        },
+        {
+            "company": "Bajra Technologies",
+            "role": "Backend Developer Trainee",
+            "period": "March 2025 – June 2025",
+            "location": "Kathmandu, Nepal",
+            "highlights": [
+                "Worked with PostgreSQL and query optimization.",
+                "Designed, built and deployed a Public Library Resource Management System using Odoo 13."
+            ],
+            "tech": [
+                "Python",
+                "JavaScript",
+                "PostgreSQL",
+                "Odoo 13"
             ]
         },
         {
             "company": "AMNIL Technologies Pvt. Ltd.",
-            "location": "Lalitpur, Nepal",
             "role": ".NET Developer",
-            "period": "March 2024 – May 2024",
+            "period": "March 2024 – June 2024",
+            "location": "Lalitpur, Nepal",
             "highlights": [
-                "Built robust desktop applications utilizing C#, WinForms, and MVC architecture for enterprise data management.",
-                "Optimized SQL Server queries, enhancing application response times and data retrieval efficiency.",
-                "Implemented complex business logic using Entity Framework (EF Core) and ADO.NET."
+                "Worked with SQL, .NET Core and WinForms.",
+                "Practiced SQL query writing and debugging."
+            ],
+            "tech": [
+                "SQL",
+                ".NET Core",
+                "WinForms"
+            ]
+        }
+    ],
+    "skills": [
+        {
+            "group": "Languages",
+            "items": [
+                "Python",
+                "JavaScript",
+                "C#",
+                "SQL"
+            ]
+        },
+        {
+            "group": "Frameworks & platforms",
+            "items": [
+                "Odoo",
+                "OWL",
+                "FastAPI",
+                ".NET"
+            ]
+        },
+        {
+            "group": "Data & APIs",
+            "items": [
+                "PostgreSQL",
+                "REST APIs",
+                "XML"
             ]
         }
     ],
     "education": [
         {
-            "degree": "B.Sc. in Information Technology (BSc-CSIT)",
+            "degree": "Bachelor's Degree in Information Technology",
             "institution": "Academia International College",
-            "location": "Lalitpur, Nepal",
-            "period": "Jan 2019 – Aug 2024"
+            "location": null,
+            "period": "2019 – August 2024"
         }
     ],
-    "skills": {
-        "Programming Languages": [
-            "Python (3.10+)",
-            "C#",
-            "JavaScript",
-            "SQL",
-            "HTML/CSS"
-        ],
-        "Frameworks & Tools": [
-            "Django",
-            "FastAPI",
-            ".NET Core",
-            "Odoo ERP",
-            "Django Channels",
-            "Entity Framework",
-            "Celery",
-            "Postman"
-        ],
-        "Databases & Infrastructure": [
-            "PostgreSQL",
-            "SQL Server",
-            "Redis",
-            "SQLite",
-            "Docker",
-            "Git",
-            "GitHub Actions"
-        ]
-    },
     "certifications": [
-        "Foundational C# with Microsoft",
-        "Completion Certificate for .Net Full Stack Foundation (Coursera)",
-        "Advanced SQL Project: Design and Manage a Database (Walter Shields)",
-        "Learn SQL for Developers (Educative)"
-    ]
+        {
+            "name": "Foundational C# with Microsoft",
+            "issuer": "freeCodeCamp",
+            "date": "January 2024"
+        }
+    ],
+    "coreTech": "Python, PostgreSQL, Odoo"
 }
