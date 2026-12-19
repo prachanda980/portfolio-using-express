@@ -14,6 +14,4 @@ const readData = (filename) => {
     }
 };
 
-const dataFilePath = (filename) => path.join(DATA_DIR, filename);
-
-module.exports = { readData, dataFilePath };
+module.exports = { readData };

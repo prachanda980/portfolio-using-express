@@ -164,3 +164,8 @@ test('every in-page anchor has a matching id', async () => {
     assert.ok(anchors.length > 5);
     for (const a of anchors) assert.ok(ids.has(a), `missing #${a}`);
 });
+
+test('sitemap has no lastmod, since deploy file times are not real edit dates', async () => {
+    const xml = await (await get('/sitemap.xml')).text();
+    assert.doesNotMatch(xml, /<lastmod>/);
+});
